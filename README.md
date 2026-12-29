@@ -18,9 +18,9 @@ Hospital management needs one place to track patients, revenue, bed occupancy, e
 | `Staff Detail` | 262 staff |
 
 ## Approach
-1. **Power Query:** cleaned and typed the 4 tables; added age-group and length-of-stay bucket columns for analysis.
-2. **Star-schema data model:** `Patient Detail` as the fact table, linked to department, bed and staff dimension tables.
-3. **DAX measures** (15+): total patients, revenue, average ER response time, bed occupancy, deaths, readmissions, average rating, average treatment cost and more.
+1. **Power Query cleaning:** standardised gender and patient type, fixed department name typos, filled 755 blank bed statuses with "Unassigned", renamed unclear columns, and kept 719 missing ER times blank (not 0) so the average isn't falsely lowered.
+2. **Star-schema data model:** `Patient Detail` as the fact table, linked many-to-one to department, staff and bed dimension tables.
+3. **9 DAX calculated columns** (age group, stay bucket, feedback band, visit month/quarter, day type, ER response category) and **14 DAX measures**: total patients, revenue, inpatients, outpatients, discharges, deaths, ICU, readmissions, average age, length of stay, ER response time, treatment cost, rating and bed occupancy.
 4. **3-page interactive dashboard** with slicers for department, age group, gender, patient type and date.
 
 ## Dashboard
